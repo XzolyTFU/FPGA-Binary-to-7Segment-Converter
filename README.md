@@ -38,21 +38,26 @@ docs/  Laborbericht_FPGA.pdf       full lab report (simulations, RTL, board test
 
 ## Notes
 
-This was a **team lab project** (4 students). The repository contains the
-VHDL written by the team; the report in `docs/` documents the simulations,
-RTL/FSM viewers and the test on real hardware.
+This was a **team lab project** (4 students).
 
 **My contribution (Louai Ben Ahmed):** VHDL design and coding, plus
 bring-up and testing of the design on the DE2-115 FPGA board.
 
-Before a full compile, note that two referenced files are **not included**
-because they were lab-provided / kept in the local project folder:
+`bcd_to_7seg.vhd` together with `bcd_to_7seg_tb.vhd` is fully
+self-contained — it compiles and simulates on its own. The structural top
+level and the remaining testbenches are the team's work for the second and
+third lab tasks; the report in `docs/` documents the complete exercise,
+including ModelSim waveforms, RTL/FSM viewers and the hardware test.
 
-- `shift_add3` / `binary_to_bcd` — the Shift-Add-3 IP core
-- `binary_to_7seg_core` — wrapper used by `tb_binary_to_7seg_core`
+The binary-to-BCD conversion is based on a **Shift-Add-3 (double-dabble)
+IP core provided by the course**. The team analysed and verified this core
+— it was not written by us — so it is not redistributed here. For the same
+reason the `binary_to_7seg_core` wrapper referenced by
+`tb_binary_to_7seg_core` is not included. The structural top level and the
+testbenches show how the core was instantiated and tested.
 
-Also, `binary_to_7seg_top.vhd` instantiates `bcd_to_7seg` with the port
-names `bcd` / `seg`, while the entity in `src/` uses `bcd_in` / `segments`.
-These should be aligned before synthesis. (Kept verbatim from the report.)
+Note: `binary_to_7seg_top.vhd` instantiates `bcd_to_7seg` with the port
+names `bcd` / `seg`, while the entity uses `bcd_in` / `segments`; align
+these before synthesis. (Kept verbatim from the report.)
 
 Academic project — shared for portfolio purposes.
